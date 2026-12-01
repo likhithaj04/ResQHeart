@@ -7,7 +7,6 @@
   background-position: center;
   background-repeat: no-repeat;
   position: relative;
-  transition: background-image 1s ease-in-out;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -20,21 +19,22 @@
   height: 100%;
   width: 100%;
   background-color: rgba(0, 0, 0, 0.4);
-  z-index: 1;
+  z-index: 2;
 }
 
 .about-content {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   color: white !important;
   text-align: center;
   max-width: 70%;
+  /* margin-left: 300px; */
   padding: 0 1rem;
   box-sizing: border-box;
 }
 
 .about-content h1 {
-  font-size: 7rem;
+  font-size: 60px;
   font-family: 'Dancing Script', cursive;
   font-weight: 900;
   margin-bottom: 1rem;
@@ -47,23 +47,39 @@
   line-height: 1.6;
 }
 
+/* Large laptops */
+@media (max-width: 1199px) {
+  .about-content {
+    margin-left: 150px;
+  }
+}
+
+/* Tablet */
 @media (max-width: 991px) {
-  .about-hero      { height: 60vh; }
-  .about-content   { max-width: 85%; }
-  .about-content h1 { font-size: 5rem; }
+  .about-hero { height: 60vh; }
+  .about-content {
+    margin-left: 0;
+    max-width: 85%;
+  }
+  .about-content h1 { font-size: 52px; }
   .about-content p  { font-size: 1.05rem; }
 }
 
+/* Mobile */
 @media (max-width: 767px) {
-  .about-hero      { height: 55vh; min-height: 320px; }
-  .about-content   { max-width: 92%; }
-  .about-content h1 { font-size: 3.5rem; margin-bottom: 0.75rem; }
+  .about-hero { height: 55vh; min-height: 320px; }
+  .about-content { max-width: 92%; }
+  .about-content h1 { font-size: 40px; margin-bottom: 0.75rem; }
   .about-content p  { font-size: 0.95rem; line-height: 1.5; }
 }
 
+/* Small mobile */
 @media (max-width: 480px) {
-  .about-hero      { height: 50vh; min-height: 280px; }
-  .about-content   { max-width: 100%; padding: 0 1.25rem; }
-  .about-content h1 { font-size: 2.6rem; }
+  .about-hero { height: 50vh; min-height: 280px; }
+  .about-content {
+    max-width: 100%;
+    padding: 0 1.25rem;
+  }
+  .about-content h1 { font-size: 32px; }
   .about-content p  { font-size: 0.88rem; }
 }

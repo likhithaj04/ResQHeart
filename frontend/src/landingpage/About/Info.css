@@ -1,87 +1,134 @@
-.container1 {
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap');
+
+.resq-section {
   background-color: antiquewhite;
   width: 100%;
-  margin-top: -5rem;
+  margin: -5rem 0 0;
+  padding: 0;
   box-sizing: border-box;
-  overflow: hidden;
 }
 
-.all {
-  margin: 6rem auto;
-  max-width: 1100px;
+.resq-wrap {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 6rem 1.5rem;
+  box-sizing: border-box;
   position: relative;
   z-index: 10;
 }
 
-.btn {
-  background-color: rgb(97, 56, 6);
-  color: aliceblue;
-  border: none;
-}
-
-.btn:hover {
-  background-color: beige;
-  color: black;
+/* 3 / 2 / 1 columns automatically */
+.resq-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  align-items: stretch;
+  margin: 0;
+  padding: 0;
 }
 
 /* Card */
-.all .card {
-  width: 10rem;
+.resq-item {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: linear-gradient(160deg, #4a2c12 0%, #2b1809 100%);
+  color: #f8e9d2;
+  border: 1px solid rgba(224, 164, 88, 0.3);
+  border-radius: 1.25rem;
+  box-shadow: 0 0.75rem 1.5rem rgba(43, 24, 9, 0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.all .card img {
-  height: 150px;
-  object-fit:contain;
+.resq-item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 1.5rem 2.5rem rgba(43, 24, 9, 0.45);
 }
 
-/* Tablet */
-@media (max-width: 991px) {
-
-  .all {
-    margin: 4rem 2rem;
-  }
-
-  .all .row {
-    justify-content: center !important;
-    gap: 1.5rem;
-  }
-
-  .all .card {
-    width: 14rem;
-  }
+/* Image area */
+.resq-img-wrap {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.75rem;
+  background: radial-gradient(circle at 50% 40%, #fff3e0 0%, #e8c9a0 100%);
+  border-bottom: 3px solid #e0a458;
 }
 
-/* Mobile */
+.resq-img {
+  display: block;
+  width: 100%;
+  height: 200px;
+  max-width: none;
+  object-fit: contain; /* change to "cover" if you want photos to fill the box */
+  border-radius: 0.75rem;
+}
+
+/* Body */
+.resq-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  box-sizing: border-box;
+  padding: 1.5rem;
+}
+
+.resq-tag {
+  align-self: flex-start;
+  margin-bottom: 0.6rem;
+  padding: 0.2rem 0.7rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #2b1809;
+  background: #e0a458;
+  border-radius: 999px;
+}
+
+.resq-title {
+  margin: 0 0 0.75rem;
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.9rem;
+  line-height: 1.2;
+  color: #fff3e0;
+}
+
+.resq-text {
+  margin: 0 0 1.5rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: rgba(248, 233, 210, 0.85);
+}
+
+/* Button pinned to the bottom of each card */
+.resq-btn {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 0.5rem 1.4rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: #2b1809;
+  background-color: #e0a458;
+  border: none;
+  border-radius: 999px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.resq-btn:hover {
+  background-color: #fff3e0;
+  color: #2b1809;
+  transform: translateX(3px);
+}
+
 @media (max-width: 767px) {
-
-  .all .row {
-    flex-direction: column;
-    align-items: center;
-    gap: 1.5rem;
-  }
-
-  .all .card {
-    width: 90%;
-    max-width: 320px;
-  }
-
-  .all .card img {
-    height: 180px;
-  }
-}
-
-/* Small mobile */
-@media (max-width: 480px) {
-
-  .all .card img {
-    height: 160px;
-  }
-
-  .all .card .card-title {
-    font-size: 1rem;
-  }
-
-  .all .card .card-text {
-    font-size: 0.9rem;
+  .resq-wrap {
+    padding: 4rem 1rem;
   }
 }

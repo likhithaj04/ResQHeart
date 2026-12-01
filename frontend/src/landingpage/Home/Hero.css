@@ -12,8 +12,8 @@
   justify-content: center;
   padding: 2rem 2rem;
   position: relative;
+  z-index: 5; /* NEW: keeps title and card above the overlay */
 }
-
 .about-hero {
   position: relative;
   min-height: 97vh;
@@ -43,7 +43,7 @@
   width: 100%;
   margin-bottom: -4.5rem;
   padding-right: 2rem;
-  color: rgb(219, 219, 219);
+  color: #ffffff !important; /* CHANGED: pure white */
 }
 
 @keyframes titleFadeZoom {
@@ -80,8 +80,8 @@
   margin-left: 7rem !important;
   border-radius: 1.5rem;
   overflow: hidden;
-  background-color: rgba(107, 100, 97, 0.66) !important;
-  color: rgba(0, 0, 0, 1);
+  background-color: rgba(150, 140, 135, 0.55) !important; /* CHANGED: lighter, still transparent */
+  color: #ffffff; /* CHANGED: white text */
   transition: transform 0.3s ease;
   font-weight: 700;
   font-family: 'Poppins', sans-serif;

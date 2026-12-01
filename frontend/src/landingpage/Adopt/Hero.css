@@ -115,7 +115,6 @@
   height: 8rem;
 }
 
-/* ── Tablet ────────────────────────────────────────── */
 @media (max-width: 991px) {
   .adoption-hero {
     height: 75vh;
@@ -141,11 +140,10 @@
   }
 
   .right-images {
-    display: none; /* hide decorative images on tablet */
+    display: none; 
   }
 }
 
-/* ── Mobile ────────────────────────────────────────── */
 @media (max-width: 767px) {
   .adoption-hero {
     height: 70vh;
@@ -167,7 +165,6 @@
   }
 }
 
-/* ── Small Mobile ──────────────────────────────────── */
 @media (max-width: 480px) {
   .adoption-hero {
     height: 65vh;
