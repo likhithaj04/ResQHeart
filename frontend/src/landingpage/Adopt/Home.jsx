@@ -1,6 +1,7 @@
 import React from 'react';
 import Hero from './Hero';
 import PetList from './PetList';
+import './Home.css'
 
 export default function Home() {
   return (

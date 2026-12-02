@@ -27,6 +27,8 @@ module.exports.userRegister=async (req, res) => {
 };
 
 module.exports.userLogin= async (req, res) => {
+  console.log("reached");
+  
   const { username, password } = req.body;
 
   if (!username || !password) {

@@ -51,18 +51,17 @@ export default function Shelter({id, title, address, summary, imageUrl }) {
         <p className="mb-2">{address}</p>
         <p className="mb-3 text-truncate">{summary}</p>
 
-        <button className="btn btn" onClick={navigateTo}>
+        <button className="btn " onClick={navigateTo}>
           View To Donate
         </button>
         <br />
         {isAdmin && (
-          <button className="btn btn" onClick={() => handleDelete(id)}>
+          <button className="btn " onClick={() => handleDelete(id)}>
             Delete Shelter
           </button>
         )}
       </div>
 
-      {/* RIGHT: Image */}
       <div className="col-md-6 h-100">
         <img
           src={imageUrl}

@@ -2,7 +2,12 @@
   border-radius: 4rem;
   box-sizing: border-box;
 }
-
+.containerss {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  box-sizing: border-box;
+}
 .adopt-card {
   background-color: rgb(241, 231, 218);
   border-radius: 12px;

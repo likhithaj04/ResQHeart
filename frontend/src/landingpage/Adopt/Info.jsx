@@ -36,8 +36,8 @@ export default function Info() {
 
 return (
   <>
-  {/* <div className="containerss "> */}
-    <div className="row justify-content-center">
+  <div className="containerss ">
+    <div className="  row justify-content-center">
       <div className="col-md-5 mt-5">
         <div className="card shadow p-4 mt-5" style={{borderRadius:"4rem"}}>
           <h1 className="mb-4 text-center">🐾 Pet Details</h1>
@@ -95,7 +95,7 @@ return (
   </div>
 </div>
 
-  {/* </div> */}
+  </div>
   
   </>
 );

@@ -76,3 +76,32 @@
     font-size: 0.88rem;
   }
 }
+
+.btn {
+  display: inline-block;
+  padding: 0.55rem 1.4rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: rgb(97, 56, 6);
+  background-color: transparent;
+  border: 2px solid rgb(97, 56, 6);
+  border-radius: 999px;
+  cursor: default;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.btn:hover {
+  cursor: pointer; /* the mouse pointer changes to a hand */
+  background-color: rgb(97, 56, 6);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn:focus-visible {
+  outline: 3px solid #e0a458;
+  outline-offset: 2px;
+}
