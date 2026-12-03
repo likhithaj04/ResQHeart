@@ -7,7 +7,7 @@ const { storage } = require('../cloudConfig');
 const upload = multer({ storage });
 
 //getPet
-router.get("/",wrapAsync(petController.showPet))
+router.get("/",(petController.showPet))
 
 router.get("/:id",wrapAsync(petController.petDataById))
 

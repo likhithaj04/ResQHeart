@@ -34,59 +34,63 @@ export default function PetList() {
     ? pets 
     : pets.filter(p => p.type?.toLowerCase() === filter);
 
-  return (
-    <div>
-      {/* Filter dropdown */}
-      <div className="mb-3 p-5">
-        <label className="me-2 fw-bold">Filter:</label>
-        <select 
-          className="form-select w-auto d-inline-block" 
-          value={filter} 
-          onChange={(e) => setFilter(e.target.value)}
-        >
-          <option value="all">All</option>
-          <option value="dog">Dogs</option>
-          <option value="cat">Cats</option>
-        </select>
-      </div>
+ return (
+  <div className="container py-4">
+    {/* Filter dropdown */}
+    <div className="mb-4">
+      <label className="me-2 fw-bold">Filter:</label>
+      <select
+        className="form-select w-auto d-inline-block"
+        value={filter}
+        onChange={(e) => setFilter(e.target.value)}
+      >
+        <option value="all">All</option>
+        <option value="dog">Dogs</option>
+        <option value="cat">Cats</option>
+      </select>
+    </div>
 
-      {/* Pets Grid */}
-      <div className="row row-cols-5">
-        {filteredPets.length === 0 && <p>No pets found.</p>} 
+    {/* Pets Grid */}
+    <div className="row g-4">
+      {filteredPets.length === 0 && <p>No pets found.</p>}
 
-        {filteredPets.map((p) => (
-          <div key={p._id} className="col-12 col-md-6 col-lg-4 mb-4">
-            <div className="card shadow-sm h-100" style={{ width: "100%" }}>
-<img 
-  src={p.image?.url || "/placeholder.jpg"} 
-  className="card-img-top" 
-  alt={p.petname}
-  style={{ height: "500px", objectFit: "cover" }}
-/>
-              <div className="card-body">
-                <h5 className="card-petname">Name: {p.petname}</h5>
-                <p className="card-text">Age: {p.age}</p>
-                <p className="card-text">{p.gender}</p>
-                <p className="card-text">{p.breed}</p>
-                <p className="card-text">{p.availability}</p>
-                <p className="card-text">Shelter-Home: {p.shelter}</p>
+      {filteredPets.map((p) => (
+        <div key={p._id} className="col-12 col-md-6 col-lg-4">
+          <div className="card shadow-sm h-100">
+            <img
+              src={p.image?.url || "/placeholder.jpg"}
+              className="card-img-top"
+              alt={p.petname}
+              style={{ height: "300px", objectFit: "cover" }}
+            />
+            <div className="card-body">
+              <h5 className="card-title">Name: {p.petname}</h5>
+              <p className="card-text">Age: {p.age}</p>
+              <p className="card-text">{p.gender}</p>
+              <p className="card-text">{p.breed}</p>
+              <p className="card-text">{p.availability}</p>
+              <p className="card-text">Shelter-Home: {p.shelter}</p>
 
-                <button className="btn btn-primary" onClick={() => navigate(`/info/${p._id}`)}>
-                  More Info
+              <button
+                className="btn btn-primary"
+                onClick={() => navigate(`/info/${p._id}`)}
+              >
+                More Info
+              </button>
+
+              {isAdmin && (
+                <button
+                  className="btn btn-danger ms-2"
+                  onClick={() => handleDel(p._id)}
+                >
+                  Delete
                 </button>
-
-                <br /><br />
-
-                {isAdmin && (
-                  <button className="btn btn-danger" onClick={() => handleDel(p._id)}>
-                    Delete
-                  </button>
-                )}
-              </div>
+              )}
             </div>
           </div>
-        ))}
-      </div>
+        </div>
+      ))}
     </div>
-  );
+  </div>
+);
 }
