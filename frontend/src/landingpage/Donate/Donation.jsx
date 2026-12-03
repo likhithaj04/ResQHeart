@@ -13,6 +13,7 @@ export default function Donation() {
     amount: "",
     shelterId: id,
   });
+  const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -20,6 +21,8 @@ export default function Donation() {
   };
 
   const handleDonate = async (e) => {
+    if (loading) return;
+setLoading(true);
     e.preventDefault();
     const { name, email, phone, amount } = form;
 
@@ -51,6 +54,7 @@ export default function Donation() {
       prefill: { name, email, contact: phone },
       theme: { color: "#3399cc" },
     };
+      setLoading(false);
 
     const rzp = new window.Razorpay(options);
     rzp.open();
@@ -95,9 +99,13 @@ export default function Donation() {
           min="1"
         />
 
-        <button type="submit" className="donate-btn">
-          Donate Now
-        </button>
+      <button
+  type="submit"
+  className="donate-btn"
+  disabled={loading}
+>
+  {loading ? "Processing..." : "Donate Now"}
+</button>
 
         <p className="powered-text">Powered by Razorpay Secure Payments</p>
       </form>
