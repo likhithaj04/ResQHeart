@@ -56,48 +56,52 @@ console.log(amountNum)
 
     // console.log("Donation Saved:", populatedDonation);
      
-    const reciepient=donation.email ||  donation.user.email;
+    // const reciepient=donation.email ||  donation.user.email;
 
-    const transporter=nodemailer.createTransport({
-      service:'gmail',
-      auth:{
-        user:process.env.SMTP_USER,
-        pass:process.env.SMTP_PASS
-      }
-    });
+    // const transporter=nodemailer.createTransport({
+    //   service:'gmail',
+    //   auth:{
+    //     user:process.env.SMTP_USER,
+    //     pass:process.env.SMTP_PASS
+    //   }
+    // });
 
-    const mailOptions={
-      from:process.env.SMTP_USER,
-      to:reciepient,
-      subject:"Thank you for the donation",
-        html: `
-        <h2>Dear ${name},</h2>
-        <p>We sincerely thank you for your generous donation towards <b>ResQHeart</b>.</p>
+    // const mailOptions={
+    //   from:process.env.SMTP_USER,
+    //   to:reciepient,
+    //   subject:"Thank you for the donation",
+    //     html: `
+    //     <h2>Dear ${name},</h2>
+    //     <p>We sincerely thank you for your generous donation towards <b>ResQHeart</b>.</p>
         
-        <h3>Donation Receipt</h3>
-        <table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;">
-          <tr><td><b>Receipt No</b></td><td>${donation.orderId}</td></tr>
-          <tr><td><b>Name</b></td><td>${name}</td></tr>
-          <tr><td><b>Email</b></td><td>${email}</td></tr>
-          <tr><td><b>Phone</b></td><td>${phone}</td></tr>
-          <tr><td><b>Amount</b></td><td>₹${amountNum}</td></tr>
-          <tr><td><b>ShelterName</b></td><td>${populatedDonation.shelter?.shelterName || "N/A"}</td></tr>
-          <tr><td><b>Status</b></td><td>${donation.status}</td></tr>
-          <tr><td><b>Date</b></td><td>${new Date().toLocaleString()}</td></tr>
-        </table>
+    //     <h3>Donation Receipt</h3>
+    //     <table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;">
+    //       <tr><td><b>Receipt No</b></td><td>${donation.orderId}</td></tr>
+    //       <tr><td><b>Name</b></td><td>${name}</td></tr>
+    //       <tr><td><b>Email</b></td><td>${email}</td></tr>
+    //       <tr><td><b>Phone</b></td><td>${phone}</td></tr>
+    //       <tr><td><b>Amount</b></td><td>₹${amountNum}</td></tr>
+    //       <tr><td><b>ShelterName</b></td><td>${populatedDonation.shelter?.shelterName || "N/A"}</td></tr>
+    //       <tr><td><b>Status</b></td><td>${donation.status}</td></tr>
+    //       <tr><td><b>Date</b></td><td>${new Date().toLocaleString()}</td></tr>
+    //     </table>
         
-        <p>We truly appreciate your support in helping strays. 🐾</p>
-        <p>Warm Regards,<br><b>ResQHeart Team</b></p>
-      `,
-    }
-    // console.log(mailOptions);
-    await transporter.sendMail(mailOptions);
+    //     <p>We truly appreciate your support in helping strays. 🐾</p>
+    //     <p>Warm Regards,<br><b>ResQHeart Team</b></p>
+    //   `,
+    // }
+    // // console.log(mailOptions);
+    // await transporter.sendMail(mailOptions);
 return res.json({
   success: true,
-  message: "Mail sent",
+  message: "Donation order created",
+  id: order.id,
   orderId: order.id,
+  amount: order.amount,
+  currency: order.currency,
   key: process.env.RAZORPAY_KEY_ID
-});  }
+});
+}
 
 
 //list donation 
